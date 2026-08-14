@@ -1,134 +1,286 @@
-\documentclass[10pt,a4paper]{altacv}
+\documentclass[10pt, letterpaper]{article}
 
-\geometry{left=1cm,right=9cm,marginparwidth=6.8cm,marginparsep=1.2cm,top=1cm,bottom=1cm}
-
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[default]{lato}
-\usepackage[hidelinks]{hyperref}
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=1.5 cm,
+    bottom=1.5 cm,
+    left=1.25 cm,
+    right=1.25 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage[explicit]{titlesec}
+\usepackage[none]{hyphenat}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Amin Sadat - Embedded Software Engineer},
+    pdfauthor={Seyed Mohammad Amin Sadat},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{comment}
+\usepackage{iftex}
 \usepackage{pifont}
-% \usepackage{fontawesome5}
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
 
-\definecolor{VividPurple}{HTML}{008080}
-\definecolor{SlateGrey}{HTML}{2E2E2E}
-\definecolor{LightGrey}{HTML}{666666}
-\definecolor{lightblue}{HTML}{008080}
-\colorlet{heading}{VividPurple}
-\colorlet{accent}{VividPurple}
-\colorlet{emphasis}{SlateGrey}
-\colorlet{body}{LightGrey}
+\usepackage[default, type1]{sourcesanspro}
+\usepackage{multicol}
 
-\renewcommand{\itemmarker}{{\small\textbullet}}
-\renewcommand{\ratingmarker}{\faCircle}
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small Mohammad Amin Sadat - Page \thepage{} of \pageref*{LastPage}}
+}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
 
-\pagenumbering{Roman}
+\titleformat{\section}{
+    \needspace{4\baselineskip}
+    \Large\color{primaryColor}
+}{}{}{
+    \textbf{#1}\hspace{0.15cm}\titlerule[0.8pt]\hspace{-0.1cm}
+}[]
+\titlespacing{\section}{-1pt}{0.3 cm}{0.2 cm}
 
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0.2 cm + 0.00001 cm}{0.2 cm + 0.00001 cm}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 3.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{1 cm, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\color{primaryColor}\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\newcommand{\placelastupdatedtext}{%
+  \AddToShipoutPictureFG*{%
+    \put(
+        \LenToUnit{\paperwidth-1.0 cm-0.2 cm+0.05cm},
+        \LenToUnit{\paperheight-0.5 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{Last updated in August 2026 }\hspace{\widthof{Last updated in AGUST 2026}}
+    }}}%
+  }%
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+\colorlet{accent}{blue!70!black}
+ 
 \begin{document}
-\name{Seyed Mohammad Amin (Reza) Sadat}
-\tagline{Control Engineer / AI Researcher}
+    \newcommand{\AND}{\unskip\cleaders\copy\ANDbox\hskip\wd\ANDbox\ignorespaces}
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+ 
+    \placelastupdatedtext
+    \begin{header}
+        \fontsize{30 pt}{30 pt}
+        \textbf{Mohammad Amin Sadat}
+        \vspace{0.3 cm}
+        \fontsize{50 pt}{50 pt}
+        \linebreak Embedded Software Engineer \linebreak 
+        \vspace{0.0cm}
+        \normalsize
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:s.mohammad.amin.sadat@gmail.com}{{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}s.mohammad.amin.sadat@gmail.com}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://github.com/MohammadAminSadat}{{\footnotesize\faGithub}\hspace*{0.13cm}MohammadAminSadat}}
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/mohammadaminsadat}{{\footnotesize\faLinkedinIn}\hspace*{0.13cm}Linkedin}}%
+        \kern 0.25 cm%
+\AND%
+\kern 0.25 cm%
+\mbox{\hrefWithoutArrow{https://mohammadaminsadat.github.io}{{\footnotesize\faGlobe}\hspace*{0.13cm}mohammadaminsadat.github.io}}%
+    \end{header}
+    \vspace{-0.3 cm}
+ 
+    % ==================== SUMMARY ====================
+\section{Professional Summary}
+\begin{onecolentry}
+Embedded Software Engineer with 3+ years of experience in safety-critical automotive ADAS systems (ISO 26262, ASIL B/D), holding an M.Sc. in Mechatronics Engineering. Specialises in AEB, ACC, FCW, LDW, and TSR software for BYD, JAC, and GM platforms -- covering the complete V-cycle from MIL through MiL/SiL (VTD), HiL (CAN simulation), and vehicle validation with MF4 data recording. Strong background in C/C++, modern C++20 software design, model-based development, AUTOSAR, real-time systems, and modular software architecture. Experienced with CMake, unit testing, static analysis, template-based programming, and Linux development. Additional expertise in ROS-based robotics and applied AI/ML, including MPC+Reinforcement Learning for autonomous path tracking.
+\end{onecolentry}
+ 
+    % ==================== SKILLS (ATS-friendly list) ====================
+    \section{Skills}
+    \begin{onecolentry}
+\textbf{Languages:} C (MISRA-aware), C++, Python, Rust, MATLAB/Simulink \\
+\textbf{Build \& Development:} CMake, GCC, Clang, clang-format, clang-tidy, Git, GDB, Linux, GoogleTest \\
+\textbf{Libraries \& Frameworks:} Boost, Eigen, Redis, SQLite3, ROS/ROS2, FreeRTOS \\
+\textbf{Microcontrollers \& Compilers:} ARM Cortex-M, Infineon AURIX TC3xx (Hightec, Tasking), STM32, Embedded Linux, Arduino \\
+\textbf{RTOS \& Middleware:} FreeRTOS, AUTOSAR (BSW/RTE), ROS/ROS2, Linux Kernel Module \\
+\textbf{Communication Protocols:} CAN/CAN-FD, LIN, FlexRay, UDS, USB, UART, SPI, I2C, LoRa, Zigbee, Wi-Fi, BLE, TCP/IP stack \\
+\textbf{Testing \& Tooling:} GTest, VTD (SiL), CAN-signal HiL simulation, MF4 vehicle data recording, Vector CANoe, Vector CANape, TOUSAN TSmaster, ZLG, Lauterbach, JTAG/SWD, GDB, Git, Jira \\
+\textbf{Standards \& Methodologies:} ISO 26262 (ASIL B/D), SOTIF awareness, AEB, FCW, LDW, TSR, ACC, Agile/Scrum \\
+\textbf{AI / ML:} Deep Learning (PyTorch/TensorFlow), MPC, Reinforcement Learning, edge inference, ROS perception pipelines
+\end{onecolentry}
+ 
+    % ==================== EXPERIENCE ====================
+    \section{Experience}
+    \begin{twocolentry}{Apr 2025 - Present}
+        {\bfseries Software Motion} - Embedded ADAS Engineer (Decision, Planning \& Control Team)
+        \begin{highlights}
+            \item Developed safety-critical embedded software for AEB, FCW, LDW, TSR, and ACC functions on BYD, JAC, and GM vehicles; implemented hierarchical state machines in C with full AUTOSAR RTE integration.
+            \item \textbf{Acted as de-facto technical lead for embedded C development:} the team's software lead specialised in model-based design (Simulink); assumed ownership of C coding standards, architecture decisions, and code review for state machine modules across the team  -  mentored colleagues on hierarchical state machine design, AUTOSAR RTE integration patterns, and embedded coding practices.
+            \item \textbf{AEB Module Owner (Zamyad platform):} Owner of the AEB software module across its full lifecycle — managed feature development, triaged and resolved field-reported defects, and maintained a legacy C codebase under active production constraints. Drove incremental improvements to braking threshold logic and target classification heuristics while preserving ISO 26262 ASIL-B and MISRA compliance; coordinated regression runs through MiL/SiL/HiL pipelines after each change to ensure no unintended behaviour was introduced.
+            \item Designed and configured CAN communication stack (DBC signal extraction); validated end-to-end signal flow and timing with Vector CANoe; resolved field bus issues across SiL and vehicle test phases.
+            \item Executed \textbf{Module-in-Loop (MiL)} testing with GTest framework to verify individual software unit logic and edge-case behaviour before integration.
+            \item Performed \textbf{Software-in-Loop (SiL)} testing using VTD (Virtual Test Drive)  -  replayed scenario videos in front of the ADAS sensor model and simulated CAN signals to validate algorithm responses in a closed-loop virtual environment.
+            \item Conducted \textbf{Hardware-in-Loop (HiL)} validation by injecting simulated CAN signals directly into the physical ECU (AURIX TC379, Tasking compiler), verifying real-time behaviour under representative bus conditions.
+            \item Led \textbf{vehicle test campaigns}: recorded ECU output data in MF4 format and fed logs into the company's custom SiL simulator for regression and corner-case analysis; closed feedback loop with firmware team to resolve field issues.
+            \item {\bfseries From Nov 2025 - Onsite Technical Lead:} managed multi-ECU vehicle test sessions, coordinated data logging strategy, and reduced field-to-fix cycle time through structured issue triage with the firmware team.
+        \end{highlights}
+    \end{twocolentry}
+    \vspace{0.2 cm}
+ 
+    \begin{twocolentry}{Oct 2021 - Mar 2023}
+        \textbf{Avid Mechanic Hafez Sanaat} - Embedded Mechatronics Engineer
+        \begin{highlights}
+            \item Developed FreeRTOS firmware in C for a hospital bed controller and a 6-DOF robotic manipulator; implemented motor control, sensor fusion, and fault handling.
+            \item Designed multi-layer PCBs in Altium Designer using STM32 MCUs with I2C/SPI peripheral trees; took boards from schematic to bring-up and production validation.
+        \end{highlights}
+    \end{twocolentry}
+    \vspace{0.2 cm}
+ 
+    \begin{twocolentry}{2018 - 2024}
+        \textbf{Teaching Assistant - Embedded \& Control Systems} \hfill \textit{Shahid Beheshti Univ.\ \& Shiraz Univ.}
+        \begin{highlights}
+            \item Led lab sessions on embedded C, Arduino, and real-time control; designed assignments on state machines and PID; mentored 30+ students per semester on hardware debugging.
+        \end{highlights}
+    \end{twocolentry}
+ 
+    \section{Projects}
 
-\personalinfo{
-    \email{\href{mailto:s.mohammad.amin.sadat@gmail.com}{s.mohammad.amin.sadat@gmail.com}}
-    \phone{\href{tel:+989176530402}{+98 917 653 0402}}
-    \homepage{\href{https://MechaNeurons.github.io}{MechaNeurons.github.io}}
-    \github{\href{https://github.com/MechaNeurons/}{GitHub}}
-    \linkedin{\href{https://www.linkedin.com/in/mohammad-amin-sadat-341552196/}{LinkedIn}}
-    \location{Iran}
-}
+\begin{twocolentry}{\href{https://github.com/MohammadAminSadat/trading_engine}{GitHub}}
+\textbf{Trading Engine (C++20)} - Modular trading and backtesting engine developed with modern C++ software engineering practices. Implements market-data handling, technical indicators, CSV parsing, data providers, and the NNFX trading strategy. Uses CMake and modular library architecture with GoogleTest, clang-format, clang-tidy, spdlog, fmt, nlohmann/json, SQLite3, Boost, and Eigen.
+\end{twocolentry}
+\vspace{0.1 cm}
 
-\begin{fullwidth}
-    \makecvheader
-\end{fullwidth}
-
-\AtBeginEnvironment{itemize}{\small}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\cvsection[paper1side]{Education}
-\cvevent{Mechanical Engineering - Bachelor's degree}{Shiraz University}{2017 - 2021}{Shiraz , Iran}
-\begin{itemize}
-\item GPA: 14.68/20
-\end{itemize}
-% \textbf{Teaching Assistance:} Statics, Technical Drawing\\
-% \textbf{Final Project:} Design and building an IOT garden.\\
-% \qquad \textbf{Supervisor:} Prof. Mohammad Eghtesad (Grade 20/20)\\
-\textbf{Relevant courses:} Automatic Control, Robotics, 
-Introduction to Mechatronics, Dynamics, Finite Element Analysis, 
-Mechanism Design, Bio-mechanics, Computer Aided Design
-
-\vspace{10pt}
-\cvevent{Mechatronics Engineering - Master's degree}{Shahid Beheshti University}{2021 - Present}{Tehran , Iran}
-\begin{itemize}
-    \item GPA: 17.54/20
-\end{itemize}
-% \textbf{Teaching Assistance:} Automatic Control, Artificial Intelligence \\
-\textbf{Relevant courses:} Modern Control, Mechatronics I \& II, Introduction to Machine Learning,
-Artificial Intelligence, Hydraulics and Pneumatics 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\cvsection{Research}
-\cvevent{\textbf{Master thesis:} Trajectory tracking control of an autonomous vehicle using model predictive control and reinforcement learning}{In progress}{Present}{}
-\cvevent{\textbf{Article:} Deep reinforcement learning based nonlinear MPC for path tracking of autonomous vehicles - \textit{1$^{st}$ author}}{In progress}{Persent}{}
-\cvevent{\textbf{Article:} Fixed-time Disturbance Observer-based Adaptive Fault Tolerant Control for a Quadrotor - \textit{2$^{nd}$ author}}{In progress}{Present}{}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\cvsection{Work Experience}
-\cvevent{Mechatronics Engineer / AI Researcher}{Avid Mechanic Hazef Sanaat}{Oct 2021-March 2023}{Shiraz-Tehran , Iran}
-I was participated in the design and manufacturing of a hospital bed that could make the patient's life easier. I've designed the software completely with graphical user interface.
-Also i've done some minor participation in their AI research.\\
-\vspace{5pt}
-\cvevent{Teaching Assistance}{Shiraz University \& Shahid beheshti University}{}{}
-I was honored to be a teaching assistance for the following courses in the University.
-\ding{108} \textbf{Statics} 
-\quad \textbf{Advisor: Dr.} Mohammadreza Sajjadi\& Alireza Asnafi\\
-\ding{108} \textbf{Automatic Control} 
-\quad \textbf{Advisor: Dr.} Mostafa Taghizadeh Shol\\
-\ding{108} \textbf{Artificial intelligence} 
-\quad \textbf{Advisor: Dr.} Hadi Asharioun\\
-\ding{108} \textbf{Modern Control} 
-\quad \textbf{Advisor: Dr.} Mostafa Taghizadeh Shol\\
-\pagebreak
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\cvsection[paper2side]{Certifications}
-
-\cvachievement{\includegraphics[width=22px,height=22px]{img/l1.jpg}}{Generative AI for everyone}{
-    \href{https://coursera.org/share/01490df08119f375dd03b0ca3970003c}{\textcolor{lightblue}{Show Credential}}
-}
-\vspace{5pt}
-\cvachievement{\includegraphics[width=22px,height=22px]{img/l1.jpg}}{State Estimation and Localization for Self-Driving cars}{
-    \href{https://coursera.org/share/8960e9fa5a45690776cdbcad6a56b841}{\textcolor{lightblue}{Show Credential}}
-}
-\vspace{5pt}
-\cvachievement{\includegraphics[width=22px,height=22px]{img/l1.jpg}}{Motion Planing for Self-Driving Cars}{
-    \href{https://coursera.org/share/fae0716e86fb2613b04dafcc26a9711d}{\textcolor{lightblue}{Show Credential}}
-}
-\vspace{5pt}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\cvsection{Volunteering}
-\cvevent{Core Member of Robotics Club}{Shiraz University}{2020}{Shiraz , Iran}
-In addition to my usual responsibilities, I've also taught ARDUINO programming to the members of club.\\
-
-
-\cvevent{Participated on $6^{th}$ Annually Conference of Clean Energy}{Shiraz University}{27-28 Feb 2019}{Shiraz , Iran}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\cvsection{\Large{Academic project - M.S.}}
-\cvevent{Mechatronics I Project}{Shahid Beheshti University}{Fall 2022}{}
-In this project we build a line following robot.\\
-\textbf{Advisor: Dr.} Hadi Asharioun and Mohammadreza Haghjo.\\
-\cvevent{Artificial intelligence Project}{Shahid Beheshti University}{Spring 2023}{}
-In this project we asked to find the best algorithm for yeast dataset and I've got the best accuracy among my classmates.\\
-\textbf{Advisor: Dr.} Hadi Asharioun.\\
-\vspace{10pt}
-\cvevent{Mechatronics II Project}{Shahid beheshti University}{Spring 2023}{}
-In this project we built an inverted pendulum on the cart and control it with PID controller. \\
-\textbf{Advisor: Dr.} Mojtaba Norimanzar.\\
-\vspace{10pt}
-\cvevent{Hydraulics and Pneumatics Project}{Shahid Beheshti University}{Spring 2023}{}
-In this project I designed a sequence control for a pneumatics system.\\
-\textbf{Advisor: Dr.} Mostafa Taghizadeh Shol\\
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+\begin{twocolentry}{\href{https://crates.io/crates/fuzzy-logic\_rs}{fuzzy-logic\_rs}}
+\textbf{Fuzzy Logic Library (Rust)} - Embedded-friendly type-1 fuzzy inference engine implementing Mamdani and Sugeno methods; zero-copy design targeting resource-constrained MCUs. Published open-source.
+\end{twocolentry}
+    % \vspace{0.1 cm}
+    \begin{twocolentry}{MSc Thesis, 2025}
+        \textbf{MPC+RL Path Tracking for Autonomous Vehicles} - Designed and validated a hybrid Model Predictive Control / deep Reinforcement Learning controller for autonomous lane tracking; achieved stable path following under model uncertainty and dynamic obstacle scenarios in simulation.
+    \end{twocolentry}
+    % \vspace{0.1 cm}
+    \begin{twocolentry}{Spring 2023}
+        \textbf{Inverted Pendulum on a Cart} - Real-time embedded control on Arduino using PID and full-state feedback. Tuned controllers via serial debugging; achieved  2 degree steady-state error in hardware validation.
+    \end{twocolentry}
+    % \vspace{0.1 cm}
+    \begin{twocolentry}{Fall 2021}
+        \textbf{IoT Garden - Full Embedded Product} - Custom PCB (FreeCAD), ATmega328P firmware (C++), Wi-Fi telemetry upload, and real-time web dashboard for soil moisture monitoring  -  complete product lifecycle from schematic to deployment.
+    \end{twocolentry}
+    \vspace{0.1 cm}
+    \begin{twocolentry}{Spring 2023}
+        \textbf{Pneumatic Sequence Control} - Programmed Siemens S7-1200 PLC in TIA Portal for a 3-cylinder sequencing system using ladder logic and HMI simulation.
+    \end{twocolentry}
+ 
+    % ==================== EDUCATION ====================
+    \section{Education}
+    \begin{threecolentry}{\textbf{MS}}{Sep 2022 - Feb 2025}
+        \textbf{Shahid Beheshti University}, Mechatronics Engineering
+        \begin{highlights}
+            \item  \textbf{Rank 1} in Mechatronics Engineering
+            % \item GPA: 17.54/20  -  \textbf{Rank 1} in Mechatronics Engineering
+            \item Thesis: \textit{Path tracking control of a self-driving car using MPC and Reinforcement Learning}  -  combined classical and learning-based planners for robust lane-keeping under dynamic constraints
+        \end{highlights}
+    \end{threecolentry}
+    \vspace{0.3em}
+    \begin{threecolentry}{\textbf{BS}}{Sep 2017 - Feb 2022}
+        \textbf{Shiraz University}, Mechanical Engineering
+        \begin{highlights}
+            % \item GPA: 14.68/20
+            % \item Full tuition waiver scholarship throughout the programme
+            \item IOT garden project 
+        \end{highlights}
+    \end{threecolentry}
+ 
+    % ==================== CERTIFICATIONS & AWARDS ====================
+    \section{Certifications \& Awards}
+    \begin{onecolentry}
+        \begin{highlights}
+        \item \href{https://coursera.org/share/fae0716e86fb2613b04dafcc26a9711d}{\textcolor{primaryColor}{Motion Planning for Self-Driving Cars (Coursera)}}
+        \item \href{https://coursera.org/share/8960e9fa5a45690776cdbcad6a56b841}{\textcolor{primaryColor}{State Estimation and Localization for Self-Driving Cars (Coursera)}}
+        \item \href{https://coursera.org/share/01490df08119f375dd03b0ca3970003c}{\textcolor{primaryColor}{Generative AI for Everyone (Coursera)}}
+        
+            \item Top 0.5\% in Iran's national MSc Mechanical Engineering entrance exam (2023)
+            \item Rank 1 GPA in Mechatronics Engineering at Shahid Beheshti University
+        \end{highlights}
+    \end{onecolentry}
+ 
+ 
+    \section{Volunteering}
+    \begin{twocolentry}{Shiraz University, Sep 2019 - Sep 2020}
+        \textbf{Core Member of Robotics Club} - Designed and delivered Arduino and MATLAB programming courses; introduced 50+ students to embedded systems and control fundamentals.
+    \end{twocolentry}
 \end{document}
