@@ -1,0 +1,52 @@
+name: Build CV and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-full
+
+      - name: Compile CV
+        run: |
+          mkdir -p build
+          latexmk \
+            -pdf \
+            -interaction=nonstopmode \
+            -outdir=build \
+            CV.tex
+
+      - name: Verify PDF output
+        run: |
+          pwd
+          ls -lah
+          ls -lah build/
+          test -f build/CV.pdf
+
+      - name: Create Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
+        with:
+          files: build/CV.pdf
+          name: CV Release ${{ github.ref_name }}
+          body: |
+            Automated CV build from tag ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
